@@ -18,6 +18,16 @@ keywords:
   - allostery
   - ligand efficacy
   - opioids
+version: 1.2.1
+date-released: 2026-11-04
+url: "https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.22051140"
+    description: "Zenodo archive of this repository"
+  - type: doi
+    value: "10.64898/2026.10.12.758633"
+    description: "The paper this repository accompanies"
 authors:
   - given-names: "Matthew K."
     family-names: Howard
@@ -76,3 +86,69 @@ authors:
   - given-names: "Willow"
     family-names: Coyote-Maestas
     affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+preferred-citation:
+  type: article
+  title: "Distinct activation mechanisms underlie ligand efficacy at a GPCR"
+  journal: "bioRxiv"
+  year: 2026
+  month: 10
+  doi: "10.64898/2026.10.12.758633"
+  url: "https://www.biorxiv.org/content/10.64898/2026.10.12.758633v1"
+  authors:
+    - given-names: "Matthew K."
+      family-names: Howard
+      affiliation: "Department of Pharmaceutical Chemistry, UCSF, San Francisco, CA, USA"
+    - given-names: "Eve J."
+      family-names: Fine
+      affiliation: "Department of Bioengineering, Stanford University, Stanford, CA, USA"
+    - given-names: "Karthik"
+      family-names: Srinivasan
+      affiliation: "Department of Pharmaceutical Chemistry, UCSF, San Francisco, CA, USA"
+    - given-names: "Daniel D."
+      family-names: Richman
+      affiliation: "Department of Computer Science, Stanford University, Stanford, CA, USA"
+    - given-names: "Jerome"
+      family-names: Freudenberg
+      affiliation: "Bioinformatics Interdepartmental Program, UCLA, Los Angeles, CA, USA"
+    - given-names: "Zara"
+      family-names: Weinberg
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Jingyou"
+      family-names: Rao
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Ziyue"
+      family-names: Zou
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Christian"
+      family-names: Macdonald
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Patrick"
+      family-names: "Rockefeller Grimes"
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Balazs R."
+      family-names: Varga
+      affiliation: "Center for Clinical Pharmacology, Department of Anesthesiology and Washington University Pain Center, Washington University School of Medicine, Saint Louis, MO, USA"
+    - given-names: "James S."
+      family-names: Fraser
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"
+    - given-names: "Mark"
+      family-names: "Von Zastrow"
+      affiliation: "Department of Psychiatry and Behavioral Sciences, University of California, San Francisco, CA, USA"
+    - given-names: "Susruta"
+      family-names: Majumdar
+      affiliation: "Center for Clinical Pharmacology, Department of Anesthesiology and Washington University Pain Center, Washington University School of Medicine, Saint Louis, MO, USA"
+    - given-names: "Harold"
+      family-names: Pimentel
+      affiliation: "Department of Computer Science, UCLA, Los Angeles, CA, USA"
+    - given-names: "Justin"
+      family-names: English
+      affiliation: "Department of Biochemistry, University of Utah School of Medicine, Salt Lake City, UT, USA"
+    - given-names: "Ron"
+      family-names: Dror
+      affiliation: "Department of Computer Science, Stanford University, Stanford, CA, USA"
+    - given-names: "Aashish"
+      family-names: Manglik
+      affiliation: "Department of Pharmaceutical Chemistry, UCSF, San Francisco, CA, USA"
+    - given-names: "Willow"
+      family-names: Coyote-Maestas
+      affiliation: "Department of Bioengineering and Therapeutic Science, UCSF, San Francisco, CA, USA"

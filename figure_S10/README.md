@@ -10,8 +10,8 @@ rather than panels to be assembled elsewhere.
 Supporting modules, copied alongside: `code/common.py` (paths, the 65–355 position window,
 zone definitions) from `mor-dms-modeling/src/`, and `code/plots.py` (the `figure()` /
 `save()` millimetre canvas helpers) from `mor_efficacy/src/`.
-`code/fig_waterfall_pos.py` is the standalone version of panel **a**, kept for reference —
-`fig_119_panel.py` redraws the waterfall internally rather than importing it.
+A standalone version of panel **a** existed as `fig_waterfall_pos.py`; v1.2.0 dropped it,
+because `fig_119_panel.py` redraws the waterfall internally rather than importing it.
 
 **a** Position-level waterfall ranking receptor positions by the *antagonist-to-agonist
 switch* axis: the mean naloxone/naltrexone score minus that variant's own basal

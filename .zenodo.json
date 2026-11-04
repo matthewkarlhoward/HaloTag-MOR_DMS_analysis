@@ -1,9 +1,9 @@
 {
   "title": "Code and data for: Distinct activation mechanisms underlie ligand efficacy at a GPCR",
-  "description": "Code and input data reproducing every figure in a deep mutational pharmacology study of the human mu-opioid receptor (OPRM1). Approximately 400,000 measurements of variant effects on signalling and surface expression were collected across 15 opioid ligands spanning the efficacy spectrum, including full concentration-response mutational scans for morphine, fentanyl and DAMGO. The repository contains one folder per main and supplemental figure (scripts, rendered panels and a panel-by-panel README), all input tables and structures under data/, the shared upstream pipeline, and a consolidated eight-sheet supplementary data workbook.",
+  "description": "Code and input data reproducing every figure in a deep mutational pharmacology study of the human mu-opioid receptor (OPRM1). Approximately 400,000 measurements of variant effects on signalling and surface expression were collected across 15 opioid ligands spanning the efficacy spectrum, including full concentration-response mutational scans for morphine, fentanyl and DAMGO. The repository contains one folder per main and supplemental figure (scripts, rendered panels and a panel-by-panel README), all input tables and structures under data/, the shared upstream pipeline, and a consolidated supplementary data workbook of seven data sheets plus an index. The paper is a preprint on bioRxiv, doi:10.64898/2026.10.12.758633.",
   "upload_type": "dataset",
   "license": "mit",
-  "access_right": "restricted",
+  "access_right": "open",
   "creators": [
     {
       "name": "Howard, Matthew K.",
@@ -94,10 +94,16 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.64898/2026.10.12.758633",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
   ],
-  "doi": "10.5281/zenodo.22051140"
+  "doi": "10.5281/zenodo.22051140",
+  "version": "1.2.1"
 }

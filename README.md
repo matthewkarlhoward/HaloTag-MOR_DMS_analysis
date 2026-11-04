@@ -1,5 +1,6 @@
 # Distinct activation mechanisms underlie ligand efficacy at a GPCR
 
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.10.12.758633-b31b1b)](https://doi.org/10.64898/2026.10.12.758633)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22051140.svg)](https://doi.org/10.5281/zenodo.22051140)
 
 Code and input data for every figure in:
@@ -10,16 +11,21 @@ Code and input data for every figure in:
 > Rockefeller Grimes, Balazs R. Varga, James S. Fraser, Mark Von Zastrow, Susruta
 > Majumdar, Harold Pimentel, Justin English, Ron O. Dror, Aashish Manglik\*, Willow
 > Coyote-Maestas\*
+>
+> *bioRxiv* (2026). doi: [10.64898/2026.10.12.758633](https://doi.org/10.64898/2026.10.12.758633)
 
 A deep mutational pharmacology study of the human μ-opioid receptor: roughly 400,000
 measurements of variant effects on signalling and surface expression across 15 opioid
 ligands, with full concentration-response scans for morphine, fentanyl and DAMGO.
 
+The scores can be explored interactively, without installing anything, in the
+companion data browser at <https://matthewkhoward.com/mor-dms/>.
+
 ## Layout
 
 ```
 data/            all input tables, per-bin variant counts, structures and pharmacology
-supplementary_table/  consolidated supplementary data workbook (9 sheets) + CSVs
+supplementary_table/  consolidated supplementary data workbook (7 sheets + index) + CSVs
 REPRODUCING.md   what can be regenerated, in what order, and what cannot
 MANIFEST.sha256  size + SHA-256 for every file under data/
 requirements.txt / r-requirements.txt   Python and R dependencies
@@ -65,7 +71,7 @@ table that nearly every figure script reads. Its column-by-column provenance is 
 | 6 | b | `figure_06/code/orthosteric_contact_map.R` | first-shell footprint heatmap |
 | 6 | c | `figure_06/code/radars_arcs.R` | per-class %LOF radars |
 | 7 | a, b | — | ChimeraX views of 8EFQ / 9PXW |
-| 7 | c | `figure_07/code/intracellular_gprotein_heatmap_rotated_pctlof_allpos.R` | |
+| 7 | c | `figure_07/code/intracellular_gprotein_heatmap_rotated_pctlof.R` | fraction-LOF heatmap over the 30 retained intracellular positions |
 | 7 | d, e, f | — | TRUPATH Gi1 BRET, fitted and drawn in Prism |
 | 8 | a, b | `figure_08/code/build_merged_class_assets.py` -> `chimerax_assets/` | LOF/GOF class networks, rendered on 8EFQ |
 | 8 | c | — | ChimeraX zoom on 9PXU |
@@ -110,8 +116,18 @@ table that nearly every figure script reads. Its column-by-column provenance is 
 
 ## Citation
 
-If you use this code or data, cite the paper. Author list and metadata are in
-`CITATION.cff`.
+If you use this code or data, cite the paper:
+
+> Howard MK, Fine EJ, Srinivasan K, Richman DD, Freudenberg J, Weinberg Z, Rao J,
+> Zou Z, Macdonald C, Rockefeller Grimes P, Varga BR, Fraser JS, Von Zastrow M,
+> Majumdar S, Pimentel H, English J, Dror RO, Manglik A, Coyote-Maestas W (2026).
+> Distinct activation mechanisms underlie ligand efficacy at a GPCR. *bioRxiv*.
+> doi: [10.64898/2026.10.12.758633](https://doi.org/10.64898/2026.10.12.758633)
+
+This repository is also archived at Zenodo under
+[10.5281/zenodo.22051140](https://doi.org/10.5281/zenodo.22051140), which is the
+identifier given in the paper's data availability statement. Machine-readable
+metadata for both is in `CITATION.cff`.
 
 ## License
 

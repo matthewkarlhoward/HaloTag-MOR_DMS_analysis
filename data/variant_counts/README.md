@@ -5,7 +5,7 @@ These are the primary data: Lilace consumes them to produce the scores in
 `../dms_scores/`, which everything else in this repository is derived from.
 
 **532 count files across five screens.** One file per sorted bin, per replicate, per
-condition. Each row of `../../supplementary_table/csv/08_screen_samples.csv` corresponds
+condition. Each row of `../../supplementary_table/csv/07_screen_samples.csv` corresponds
 to exactly one file here, and its `variant_counts_filename` column is the join key.
 
 | Folder | Screen | Files | Size |
@@ -48,7 +48,7 @@ For `damgo_drc/`, `MOR_1` … `MOR_6` are the six DAMGO arms, where `MOR_1` is 1
 Here bins are lettered `a`–`d` rather than numbered `B0`–`B3`, and `FSK_0M` marks the
 ligand-free arm.
 
-Because the two conventions disagree, use `08_screen_samples.csv` rather than parsing
+Because the two conventions disagree, use `07_screen_samples.csv` rather than parsing
 filenames — it carries assay, date, replicate, ligand, concentration and bin as proper
 columns, already reconciled.
 

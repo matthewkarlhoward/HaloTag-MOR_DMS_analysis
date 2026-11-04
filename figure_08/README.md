@@ -65,7 +65,7 @@ the window (-Span, 0 when the F-test fails) as a percentage of the wild-type DAM
 `fig8_bottom_row.py` produced the previous version of this row - a bar chart plus heatmap -
 and was dropped when the bar chart left the figure and the heatmap moved to its own script.
 
-Per-variant fitted parameters for every curve are deposited in
-`data/pharmacology/doubles/doubles_drc_parameters.csv` and `doubles_metrics_table.csv`,
-and in sheet `07_validation_pharmacology` of the supplementary workbook.
+Per-variant fitted parameters are not deposited as a table. Both scripts refit every
+curve from `data/pharmacology/doubles/doubles_merged_points.csv` on each run through
+`code/drc_fit.py`, so running them reproduces the parameters behind the panels.
 

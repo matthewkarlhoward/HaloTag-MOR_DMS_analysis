@@ -1,8 +1,14 @@
 # Archiving this repository to Zenodo
 
-The plan: a **standalone Zenodo record**, not linked to GitHub. The DOI is reserved
-now so it can go in the preprint, the record stays private until the preprint posts,
-then it is published and opened. GitHub gets its own separate link in the preprint.
+**Status: the DOI is reserved but the record is not published.**
+`https://doi.org/10.5281/zenodo.22051140` currently returns *"The persistent identifier
+is not registered"*, and the preprint's data availability statement cites it. Publishing
+the draft is the one outstanding step. See **What is left** below.
+
+The plan was, and remains, a **standalone Zenodo record**, not linked to GitHub. The DOI
+was reserved early so it could go into the preprint; the record stays private until the
+preprint posts, then it is published and opened. GitHub gets its own separate link in the
+preprint.
 
 > Zenodo's interface has changed since the InvenioRDM migration, so button labels may
 > not match exactly. The concepts (reserve DOI, access level, versioning) are stable.
@@ -12,109 +18,100 @@ then it is published and opened. GitHub gets its own separate link in the prepri
 ## Why not the GitHub integration
 
 Zenodo's GitHub integration only lists and archives **public** repositories, and it is
-driven by a release webhook it cannot receive for a private repo. Since this repo stays
-private until the preprint is up, the integration is not usable for the preprint DOI.
+driven by a release webhook it cannot receive for a private repo. This repo was private
+until the preprint went up, so the integration was not usable for the preprint DOI.
 
 Note also that a manual record and a GitHub-integration record are **separate records
 with separate concept DOIs**. A manual upload cannot later be folded into a GitHub
 integration version chain, so the route chosen here is the one to stay on.
 
+One consequence: `.zenodo.json` in this repo is **never read**, because Zenodo only
+parses it through the GitHub integration. It is kept accurate so its values can be copied
+into the web form by hand.
+
 ---
 
-## Step 1 — upload artifact
+## What is already done
 
-Already built from the `v1.0.0` tag:
+- Repository is public.
+- Tags `v1.0.0`, `v1.1.0`, `v1.2.0` are pushed. `v1.2.1` carries the preprint reference.
+- DOI `10.5281/zenodo.22051140` is reserved, and the badge is in `README.md`.
+- The preprint is posted: `10.64898/2026.10.12.758633`.
+- Upload artifact built from the tag (see below).
 
-```
-HaloTag-MOR_DMS-v1.1.0.zip     ~205 MB, ~1,410 files
-```
+## What is left
 
-Rebuild it any time with:
+1. **Rebuild the archive from the current tag**, so the deposit matches what readers see:
+   ```bash
+   git archive --format=zip --prefix=HaloTag-MOR_DMS-v1.2.1/ -o HaloTag-MOR_DMS-v1.2.1.zip v1.2.1
+   ```
+   Roughly 210 MB, about 1,470 files. Well under Zenodo's 50 GB per-record limit.
+2. **Replace the file on the existing draft.** Do not start a new upload: that would mint
+   a different DOI, and the preprint already cites this one.
+3. **Publish** the draft. The DOI starts resolving at this point.
+4. **Change Access from Restricted to Open.**
 
-```bash
-git archive --format=zip --prefix=HaloTag-MOR_DMS-v1.1.0/ -o HaloTag-MOR_DMS-v1.1.0.zip v1.1.0
-```
+Direction matters: opening a restricted record is something you can do yourself;
+**closing an open one requires contacting Zenodo support.** Do not publish as Open early.
 
-Well under Zenodo's 50 GB per-record limit.
+After publishing, check whether `10.5281/zenodo.22051140` is the concept DOI or the
+version DOI for v1 of the record. The paper cites it either way, but only the concept DOI
+keeps resolving to the latest version, and `README.md` should say which one it is.
 
-## Step 2 — create the record and reserve the DOI
+---
 
-1. Sign in at <https://zenodo.org> (link ORCID while you are there; it propagates to the
-   record and to your ORCID profile).
-2. **New upload**, drag in the zip. Wait for the upload to finish before anything else.
-3. Set **Upload type** to *Dataset*. This repo is code *and* data; *Dataset* is the
-   better fit given `data/` and the supplementary workbook dominate. *Software* is
-   defensible if you would rather emphasise the code.
-4. Find the DOI field and choose **"Reserve DOI"** (sometimes shown as *Get a DOI now!*).
-   This is the step that matters — it hands you `10.5281/zenodo.22051140` immediately,
-   without publishing anything.
-5. Set **Access** to **Restricted**, and leave the record as a **saved draft**. Do not
-   press Publish yet.
-6. **Save.**
+## Metadata to paste
 
-You now have a DOI string for the preprint, and nothing is publicly visible.
-
-## Step 3 — metadata to paste
-
-`.zenodo.json` in this repo holds the intended metadata, but Zenodo **only reads that
-file through the GitHub integration** — for a manual upload you must enter it by hand.
-The values are there to copy from. Summary:
+`.zenodo.json` holds the intended metadata. Zenodo will not read it for a manual upload,
+so enter it by hand; the values are there to copy from.
 
 | Field | Value |
 |---|---|
 | Title | Code and data for: Distinct activation mechanisms underlie ligand efficacy at a GPCR |
 | Upload type | Dataset |
 | License | MIT (code) — note the CC BY 4.0 data split in the description |
-| Authors | the 15 authors, in paper order, from `CITATION.cff` |
-| Keywords | deep mutational scanning; GPCR; mu-opioid receptor; OPRM1; allostery; pharmacological efficacy; opioids |
-| Related identifier | `https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis` — relation *is supplement to* |
+| Authors | the 19 authors, in paper order, from `CITATION.cff` |
+| Keywords | deep mutational scanning; GPCR; mu-opioid receptor; OPRM1; allostery; ligand efficacy; opioids; protein engineering |
+| Related identifier | `10.64898/2026.10.12.758633` — relation *is supplement to*, scheme *doi* |
+| Related identifier | `https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis` — relation *is supplement to*, scheme *url* |
+| Version | 1.2.1 |
 
-Once the preprint has its own DOI, add it as a second related identifier with relation
-*is supplement to*.
+This repo is code *and* data; *Dataset* is the better fit given that `data/` and the
+supplementary workbook dominate. *Software* is defensible if you would rather emphasise
+the code.
 
-## Step 4 — in the preprint
+---
 
-Two separate links, since Zenodo is not tracking GitHub:
+## How the preprint cites all this
 
 ```
-Code and data are archived at Zenodo (DOI: 10.5281/zenodo.22051140) and are also
-available at https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis.
+Variant count data, scores, and scripts used to analyze data and prepare figures have
+been deposited on Github: https://github.com/matthewkarlhoward/HaloTag-MOR_DMS_analysis
+and Zenodo: https://doi.org/10.5281/zenodo.22051140. DMS scores and associated
+calculations are also included in Supplemental Table 4. A Shiny app has been generated
+for exploration and visualization of the mutational scanning datasets:
+https://matthewkhoward.com/mor-dms/
 ```
 
-**The reserved DOI does not resolve until you publish the record.** Anyone clicking it
-before Step 5 gets an error page. Publish the record at or before the moment the
-preprint goes live.
+The GitHub and Shiny links both resolve. The Zenodo link does not, until the steps above
+are done.
 
-## Step 5 — when the preprint posts
-
-1. On Zenodo, open the draft and **Publish**. The DOI goes live.
-2. Change **Access** from Restricted to **Open**.
-3. Make the GitHub repo public:
-   ```bash
-   gh repo edit matthewkarlhoward/HaloTag-MOR_DMS_analysis --visibility public
-   ```
-4. Add the DOI badge to `README.md` (placeholder already in place — swap the number in
-   both spots):
-   ```markdown
-   [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22051140.svg)](https://doi.org/10.5281/zenodo.22051140)
-   ```
-
-Direction matters: opening a restricted record is something you can do yourself;
-**closing an open one requires contacting Zenodo support.** Do not publish as Open
-early.
+---
 
 ## Updating later
 
 Published files are immutable. To ship a revision, use **New version** on the record —
-it mints a new version DOI under the same **concept DOI**. Cite the concept DOI in the
-paper so the citation always resolves to the latest version.
+it mints a new version DOI under the same **concept DOI**.
 
-If you tag a new release here first, rebuild the zip from that tag so the archive and
-the repository stay in step.
+If you tag a new release here first, rebuild the zip from that tag so the archive and the
+repository stay in step.
 
-## Still outstanding
+---
 
-Sheet `07_validation_pharmacology` of the supplementary workbook covers the double
-mutants only. The single-mutant BRET behind figures 7d–f and the flow cytometry behind
-supplemental figure 11b are still Prism-only. Worth resolving **before** publishing the
-Zenodo record, since files cannot be edited afterwards without a new version.
+## Still outstanding in the deposit itself
+
+The single-mutant TruPath BRET behind figures 7d–f is deposited as of v1.2.0, in
+`data/pharmacology/singles/`. The flow cytometry behind supplemental figure 11b is still
+Prism-only and has no deposited source data; `figure_S11/README.md` says so. Worth
+resolving **before** publishing the record, since files cannot be edited afterwards
+without a new version.

@@ -12,9 +12,10 @@ ligand.
 |---|---|---|---|
 | `code/intracellular_gprotein_heatmap_rotated_pctlof.R` | `plots/interfaces/intracellular/` | `data/dms_scores/composite_dms_scores.csv`; `data/structures/processed/gprotein_distances/*_gprotein_distances.csv` (9PXW excluded); `data/structures/processed/intermediate_gprotein_distances/intermediate_contacts_combined.csv` | `panels/intracellular_gprotein_heatmap_rotated_pctlof.pdf` — **this is the published panel**, 60 x 110 mm, 30 positions |
 
-`..._allpos.R` is a companion that keeps **every** candidate intracellular position with
-no LoF filter (60 x 186 mm). It is not in the paper; it is retained because the published
-panel's position set is defined by subtracting a filter from it.
+A companion script kept **every** candidate intracellular position with no LoF filter
+(60 x 186 mm). It is not in the paper, and v1.2.0 dropped it along with the rest of the
+material not behind a published panel. The candidate set it drew, and the filter that
+reduces it to the published 30 rows, are both recorded below.
 
 **Position selection.** Candidates are the union of: G protein first-shell positions in
 the active state, first-shell positions in the latent/intermediate state, and all
@@ -38,7 +39,9 @@ ligands falls more than `LOF_THRESHOLD = -0.05` below the synonymous mean, leavi
 Structures with no resolved Gα are excluded: 4DKL, 5C1M, 7UL4, 8E0G, 8QOT, 9MQI, 9PXU,
 9BJK, 9WSV, 9WSX.
 
-Recomputed from the deposited data; reproduces the panel's 30 rows exactly. | Script | Original path | Writes |
+Recomputed from the deposited data; reproduces the panel's 30 rows exactly.
+
+| Script | Original path | Writes |
 |---|---|---|
 | `code/analyze_gpcr_gprotein_distances.py` | `structures/scripts/gprotein/` | `data/structures/processed/gprotein_distances/` |
 
